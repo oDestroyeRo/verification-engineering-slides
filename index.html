@@ -191,11 +191,71 @@
       .progress { width:25px; }
       .bar-col strong { font-size:12px; }
     }
+    .mast-tools { display:flex; align-items:center; gap:clamp(10px,1.8vw,28px); }
+    .present-button,.desk-button,.audience-full {
+      align-items:center; justify-content:center; gap:8px; padding:8px 13px; min-height:38px;
+      border:1px solid var(--forest); border-radius:5px; background:var(--forest); color:var(--white);
+      font-size:14px; line-height:1.2; font-weight:650; cursor:pointer;
+    }
+    .enhanced .present-button { display:inline-flex; }
+    .present-button i { width:17px; height:12px; border:1.5px solid currentColor; border-radius:2px; position:relative; }
+    .present-button i::after { content:""; position:absolute; height:1.5px; width:8px; background:currentColor; left:3px; bottom:-4px; }
+    .presenting .present-button { color:var(--ink); background:transparent; }
+    .presenting #deck { display:none; }
+    .desk { overflow:auto; min-height:0; border-block:1px solid #bcc8bd; padding-block:clamp(13px,2vh,23px); }
+    .desk[hidden],.desk [hidden],.audience-full[hidden] { display:none!important; }
+    .desk-grid { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(230px,.85fr); gap:16px clamp(18px,2.5vw,42px); align-items:start; }
+    .desk-left,.desk-side { display:grid; align-content:start; gap:clamp(15px,1.6vw,26px); min-width:0; }
+    .desk-heading { display:flex; justify-content:space-between; align-items:baseline; gap:9px; margin-bottom:8px; }
+    .desk h2,.desk h3 { font:650 clamp(16px,1.25vw,21px)/1.2 var(--body); letter-spacing:-.025em; }
+    .desk-heading span { color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums; }
+    .preview-box { position:relative; aspect-ratio:16/9; overflow:hidden; outline:1px solid #becac0; border-radius:4px; background:var(--white); }
+    .preview-box iframe { position:absolute; inset:0 auto auto 0; width:1280px; height:720px; border:0; transform-origin:top left; pointer-events:none; }
+    .preview-caption { margin-top:9px; font:400 clamp(19px,1.7vw,29px)/1.1 var(--display); }
+    .desk-notes { border-left:4px solid #9eb99d; padding:2px 0 4px clamp(12px,1.4vw,22px); }
+    .desk-notes p { max-width:68ch; margin-top:8px; font-size:clamp(16px,1.16vw,20px); line-height:1.4; }
+    .desk-audience { display:grid; grid-template-columns:1fr auto; align-items:center; gap:4px 12px; padding:12px 16px; background:#e2eee4; border-radius:5px; }
+    .desk-audience p { font-size:clamp(14px,1.04vw,17px); line-height:1.38; }
+    .desk-audience .audience-help { grid-column:1/-1; margin-top:3px; }
+    .desk-audience .connection { font-weight:650; color:var(--forest); }
+    .desk-button { display:inline-flex; grid-column:2; grid-row:1 / span 2; }
+    .desk-demo { display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-top:10px; }
+    .desk-demo span { font-size:14px; font-weight:650; margin-right:3px; }
+    .desk-demo button { border:1px solid var(--forest); border-radius:4px; min-height:34px; padding:5px 11px; background:var(--white); font:600 14px var(--body); cursor:pointer; }
+    .desk-demo button[aria-pressed=true] { background:var(--forest); color:white; }
+    .last-preview { min-height:100px; display:grid; place-items:center; background:#e8eae1; border:1px dashed #a6b6aa; border-radius:4px; color:var(--muted); }
+    .audience-view .shell { width:100%; max-width:none; padding:0; display:block; }
+    .audience-view #deck { height:100vh; height:100dvh; }
+    .audience-view .page,.thumbnail .page { border-radius:0; border:0; }
+    .audience-view .mast,.audience-view .nav,.audience-view .desk { display:none!important; }
+    .audience-full { position:fixed; z-index:2; right:12px; top:10px; opacity:0; display:inline-flex; }
+    .audience-full:hover,.audience-full:focus-visible { opacity:1; }
+    .fullscreen-tip { position:fixed; right:12px; bottom:12px; max-width:min(90vw,360px); padding:10px 14px; background:var(--forest); color:white; border-radius:5px; font-size:15px; }
+    .thumbnail body,.thumbnail main { width:100vw; height:100vh; overflow:hidden; }
+    @media (max-width:730px) {
+      .mast .chapter { display:none; }
+      .present-button { min-height:36px; padding:6px 9px; font-size:13px; }
+      .desk-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px 12px; }
+      .desk-left,.desk-side { display:contents; }
+      .desk-current { grid-column:1; grid-row:1; }
+      .desk-upcoming { grid-column:2; grid-row:1; }
+      .desk-notes { grid-column:1/-1; grid-row:2; }
+      .desk-audience { grid-column:1/-1; grid-row:3; display:block; }
+      .desk-audience p,.desk-button { margin-top:7px; }
+      .desk h2,.desk h3 { font-size:16px; }
+      .desk-heading { flex-wrap:wrap; gap:2px 5px; }
+      .desk-heading span { font-size:12px; }
+      .preview-caption { font:600 14px/1.3 var(--body); }
+      .desk-demo span { width:100%; }
+      .desk-demo button { font-size:12px; padding:4px 6px; }
+      .desk-notes p { font-size:16px; }
+    }
     @media print {
       @page { size:landscape; margin:8mm; }
       body { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
       .enhanced .shell,.shell { display:block; height:auto; padding:0; width:100%; }
-      .mast,.enhanced .nav,.enhanced .switch,.enhanced .copy,.copy-hint { display:none; }
+      .mast,.enhanced .nav,.enhanced .switch,.enhanced .copy,.copy-hint,.desk,.audience-full,.fullscreen-tip { display:none!important; }
+      .presenting #deck { display:block; }
       .page,.enhanced .page,.enhanced .page[hidden] { display:flex; flex-direction:column; min-height:173mm; height:auto; overflow:visible; break-inside:avoid; break-after:page; margin:0; padding:10mm; }
       .page:last-of-type { break-after:auto; }
     }
@@ -205,7 +265,10 @@
 <div class="shell">
   <header class="mast">
     <div class="identity"><i aria-hidden="true"></i>Verification engineering</div>
-    <span id="chapter" class="chapter only-js">The release decision</span>
+    <div class="mast-tools">
+      <span id="chapter" class="chapter only-js">The release decision</span>
+      <button type="button" id="present" class="present-button only-js" aria-controls="speaker-desk" aria-expanded="false"><i aria-hidden="true"></i><span>Presenter view</span></button>
+    </div>
   </header>
   <main id="deck" aria-label="Verification engineering for product teams">
     <!-- Each section is one slide. Fonts, visuals and the example run offline. -->
@@ -365,6 +428,39 @@
       </div>
     </section>
   </main>
+  <section id="speaker-desk" class="desk" aria-label="Presenter view" hidden>
+    <div class="desk-grid">
+      <div class="desk-left">
+      <section class="desk-current" aria-labelledby="current-label">
+        <div class="desk-heading"><h2 id="current-label">Current slide</h2><span id="current-number"></span></div>
+        <div class="preview-box"><iframe id="current-preview" title="Current slide preview" tabindex="-1" sandbox inert></iframe></div>
+        <div class="desk-demo" id="desk-demo" role="group" aria-label="Booking example on the audience screen" hidden>
+          <span>Booking example</span>
+          <button type="button" data-present-build="original" aria-pressed="true">Original build</button>
+          <button type="button" data-present-build="corrected" aria-pressed="false">Corrected build</button>
+        </div>
+      </section>
+        <section class="desk-audience" aria-labelledby="audience-label">
+          <h3 id="audience-label">Audience window</h3>
+          <p class="connection" id="connection" role="status"></p>
+          <p class="audience-help">Move “Audience slides” to your second display or share that window in your call. Use the audience window’s full-screen command to hide the browser.</p>
+          <button type="button" class="desk-button" id="open-audience">Open audience window</button>
+        </section>
+      </div>
+      <div class="desk-side">
+        <section class="desk-upcoming" aria-labelledby="next-label">
+          <div class="desk-heading"><h2 id="next-label">Next slide</h2><span id="next-number"></span></div>
+          <div class="preview-box" id="next-box"><iframe id="next-preview" title="Next slide preview" tabindex="-1" sandbox inert></iframe></div>
+          <p id="next-title" class="preview-caption"></p>
+          <p id="last-preview" class="last-preview" hidden>End of presentation</p>
+        </section>
+        <section class="desk-notes" aria-labelledby="notes-label">
+          <h2 id="notes-label">Speaker notes</h2>
+          <div id="current-notes"></div>
+        </section>
+      </div>
+    </div>
+  </section>
   <nav class="nav only-js" aria-label="Slide navigation">
     <div class="position"><span id="count">Slide 1 of 8</span><span class="progress" aria-hidden="true"><i></i></span></div>
     <div class="buttons">
@@ -374,6 +470,43 @@
   </nav>
   <div id="announce" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
 </div>
+<button type="button" id="audience-full" class="audience-full" aria-keyshortcuts="F" hidden>Full screen</button>
+<p id="fullscreen-tip" class="fullscreen-tip" role="status" hidden></p>
+<!-- Presenter-only talking points, keyed to the slide headings above. -->
+<template id="talk-notes">
+  <div data-for="s1">
+    <p>Read the booking receipt aloud. A customer gave exactly one day’s notice and still has the old booking time. Ask the room who would catch that before release.</p>
+    <p>Invite product to state the customer promise and engineering to name one observation that would demonstrate it. Return to those answers during the booking demo.</p>
+  </div>
+  <div data-for="s2">
+    <p>Point to June and October. Lauren Tan’s chart counts pull requests touching Grok Bot across the team. The team also watched how startup, typing, and chat navigation felt to users.</p>
+    <p>Ask which customer experience this team would protect as delivery speeds up. Then ask which repeated review comment could become an automated check.</p>
+  </div>
+  <div data-for="s3">
+    <p>Follow a booking change up the levels. Opening the app answers one question. Submitting a change and reopening the saved booking answers whether the customer’s new time actually stuck.</p>
+    <p>At level four, ask what evidence a release owner could inspect in a minute. At level five, ask which consequential action still needs a named human approver.</p>
+  </div>
+  <div data-for="s4">
+    <p>Pause on “at least.” Ask the product owner to predict the outcomes at 25, 24, and 23 hours. Agree on the middle case before discussing how to implement it.</p>
+    <p>Invite engineering to describe how a test will read the stored appointment after the request. The PM can check that this observable behavior solves the support problem.</p>
+  </div>
+  <div data-for="s5">
+    <p>Give the checker the agreed cases and a runnable build in fresh context. Ask it to report the input, expected time, and observed time for each failure so the builder can investigate that case.</p>
+    <p>Agree who handles unresolved cases. Three repair rounds are the article’s suggested limit. The team can choose a limit appropriate to its own release.</p>
+  </div>
+  <div data-for="s6">
+    <p>Select Original build. Ask the room to predict the middle row, then point out that the booking still says 14:00 at exactly 24 hours’ notice.</p>
+    <p>Select Corrected build. The middle row now stores 15:00, and the 23-hour case keeps 14:00. Ask the release owner whether those results cover the promise the team agreed on.</p>
+  </div>
+  <div data-for="s7">
+    <p>Attribute the review times to the article’s weekly report example. The reviewer gets recalculated figures, checked links, and two unusual changes with sources.</p>
+    <p>A flagged change can be genuine. Ask which result deserves a reviewer’s attention and what evidence would help them decide whether to send the report.</p>
+  </div>
+  <div data-for="s8">
+    <p>Give the room a minute to name one failure someone keeps checking by hand. Turn it into a sentence with a concrete input and an observable expected result.</p>
+    <p>Have a product owner and an engineer choose the next release to try it on. Capture the evidence, the retry limit, and the person who will decide whether to ship.</p>
+  </div>
+</template>
 <script>
 (() => {
   const slides = [...document.querySelectorAll("main > section")];
@@ -383,10 +516,37 @@
   const chapter = document.getElementById("chapter");
   const progress = document.querySelector(".progress i");
   const announce = document.getElementById("announce");
+  const presentButton = document.getElementById("present");
+  const desk = document.getElementById("speaker-desk");
+  const fullButton = document.getElementById("audience-full");
+  const audienceButton = document.getElementById("open-audience");
+  const talkNotes = document.getElementById("talk-notes");
+  const preview = document.getElementById("current-preview");
+  const nextPreview = document.getElementById("next-preview");
+  const options = new URLSearchParams(location.hash.slice(1));
+  const audienceOnly = /^[a-f0-9]{32}$/.test(options.get("audience") || "");
+  const normalTitle = document.title;
+  const localFile = location.protocol === "file:";
+  const messageOrigin = localFile || location.origin === "null" ? "*" : location.origin;
+  const slideCss = document.querySelector("style").textContent;
+  const instanceId = makeId();
+  const lastSeen = new Map();
   let current = 0;
+  let currentBuild = "original";
+  let presenting = false;
+  let session = audienceOnly ? options.get("audience") : "";
+  let audienceWindow = null;
+  let channel = null;
+  let watch = null;
+  let sequence = 0;
+  let connected = false;
+
+  function makeId() {
+    return [...crypto.getRandomValues(new Uint32Array(4))].map(n => n.toString(16).padStart(8,"0")).join("");
+  }
 
   function show(index, notify = true) {
-    if (index < 0 || index >= slides.length) return;
+    if (!Number.isInteger(index) || index < 0 || index >= slides.length) return;
     const previousFocus = document.activeElement;
     current = index;
     slides.forEach((slide, i) => { slide.hidden = i !== index; });
@@ -395,24 +555,41 @@
     back.disabled = index === 0;
     next.disabled = index === slides.length - 1;
     count.textContent = "Slide " + (index + 1) + " of " + slides.length;
-    chapter.textContent = active.dataset.chapter;
+    chapter.textContent = presenting ? "Presenter view" : active.dataset.chapter;
     progress.style.width = (100 * (index + 1) / slides.length) + "%";
     if (notify) {
       announce.textContent = count.textContent + ". " + active.querySelector("h1,h2").textContent;
-      if (previousFocus.disabled || previousFocus.closest("[hidden]")) {
+      if (!audienceOnly && previousFocus && (previousFocus.disabled || previousFocus.closest("[hidden]"))) {
         (back.disabled ? next : back).focus({preventScroll:true});
       }
     }
+    if (presenting) {
+      renderDesk();
+      publishState();
+    }
   }
-  back.addEventListener("click", () => show(current - 1));
-  next.addEventListener("click", () => show(current + 1));
+  function navigateTo(index) {
+    show(index);
+    if (audienceOnly) send("navigate", {index:current});
+  }
+  back.addEventListener("click", () => navigateTo(current - 1));
+  next.addEventListener("click", () => navigateTo(current + 1));
   document.addEventListener("keydown", (event) => {
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     if (event.target.closest("input,textarea,select,[contenteditable=true]")) return;
+    if (event.key === "Escape" && presenting) {
+      endPresentation();
+      return;
+    }
+    if (event.key.toLowerCase() === "f" && audienceOnly) {
+      event.preventDefault();
+      toggleFullscreen();
+      return;
+    }
     const destinations = { ArrowLeft:current-1, ArrowRight:current+1, Home:0, End:slides.length-1 };
     if (!Object.hasOwn(destinations, event.key)) return;
     event.preventDefault();
-    show(destinations[event.key]);
+    navigateTo(destinations[event.key]);
   });
 
   // These expected values are independent of the example implementation.
@@ -429,6 +606,8 @@
     if (allowed) booking.time = newTime;
   }
   function testBuild(build) {
+    if (build !== "original" && build !== "corrected") return;
+    currentBuild = build;
     let passes = 0;
     cases.forEach((test, index) => {
       const booking = {time:"14:00"};
@@ -447,7 +626,220 @@
     verdict.textContent = (allPassed ? "Ready for release review. " : "Hold release. ") + passes + " of " + cases.length + " checks passed.";
     buildButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.build === build)));
   }
-  buildButtons.forEach(button => button.addEventListener("click", () => testBuild(button.dataset.build)));
+  function chooseBuild(build) {
+    testBuild(build);
+    if (presenting) {
+      renderDesk();
+      publishState();
+    } else if (audienceOnly) {
+      send("build", {build:currentBuild});
+    }
+  }
+  buildButtons.forEach(button => button.addEventListener("click", () => chooseBuild(button.dataset.build)));
+  const deskBuildButtons = [...desk.querySelectorAll("[data-present-build]")];
+  deskBuildButtons.forEach(button => button.addEventListener("click", () => chooseBuild(button.dataset.presentBuild)));
+
+  // The previews contain only public slide markup. Their own viewports preserve the slide layout.
+  function drawPreview(frame, index) {
+    const slide = slides[index];
+    const stamp = String(index) + (slide.querySelector("#case-results") ? currentBuild : "");
+    if (frame.dataset.stamp !== stamp) {
+      const clone = slide.cloneNode(true);
+      clone.hidden = false;
+      frame.srcdoc = '<!doctype html><html lang="en" class="enhanced thumbnail"><head><meta charset="utf-8"><style>' +
+        slideCss + '</style></head><body><main>' + clone.outerHTML + '</main></body></html>';
+      frame.dataset.stamp = stamp;
+    }
+    frame.style.transform = "scale(" + frame.parentElement.clientWidth / 1280 + ")";
+  }
+  function renderDesk() {
+    const slide = slides[current];
+    const heading = slide.querySelector("h1,h2");
+    document.getElementById("current-number").textContent = (current + 1) + " of " + slides.length;
+    drawPreview(preview, current);
+    const upcoming = slides[current + 1];
+    document.getElementById("next-box").hidden = !upcoming;
+    document.getElementById("next-title").hidden = !upcoming;
+    document.getElementById("last-preview").hidden = Boolean(upcoming);
+    document.getElementById("next-number").textContent = upcoming ? (current + 2) + " of " + slides.length : "";
+    if (upcoming) {
+      document.getElementById("next-title").textContent = upcoming.querySelector("h1,h2").textContent;
+      drawPreview(nextPreview, current + 1);
+    }
+    const note = talkNotes.content.querySelector('[data-for="' + heading.id + '"]');
+    document.getElementById("current-notes").replaceChildren(note.cloneNode(true));
+    document.getElementById("desk-demo").hidden = !slide.querySelector("#case-results");
+    deskBuildButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.presentBuild === currentBuild)));
+  }
+
+  // Window references support local files. A randomly named channel also works in browsers
+  // that isolate popup openers. Both transports carry slide numbers and demo state only.
+  function openChannel() {
+    if (localFile || !("BroadcastChannel" in window)) return;
+    try {
+      channel = new BroadcastChannel("verification-slides-" + session);
+      channel.onmessage = event => receive(event.data);
+    } catch { /* The paired windows can still use postMessage. */ }
+  }
+  function send(type, fields = {}) {
+    if (!session) return;
+    const packet = {deck:"verification-slides", session, from:instanceId, sequence:++sequence, type, ...fields};
+    const peer = audienceOnly ? window.opener : audienceWindow;
+    if (peer && !peer.closed) peer.postMessage(packet, messageOrigin);
+    if (channel) channel.postMessage(packet);
+  }
+  function publishState() { send("state", {index:current, build:currentBuild}); }
+  function connection(text, label) {
+    document.getElementById("connection").textContent = text;
+    audienceButton.textContent = label;
+  }
+  function receive(packet) {
+    if (!session || !packet || packet.deck !== "verification-slides" || packet.session !== session || packet.from === instanceId) return;
+    if (!Number.isSafeInteger(packet.sequence) || packet.sequence <= (lastSeen.get(packet.from) || 0)) return;
+    lastSeen.set(packet.from, packet.sequence);
+    if (audienceOnly) {
+      if (packet.type === "state") {
+        if (packet.build !== currentBuild) testBuild(packet.build);
+        if (packet.index !== current) show(packet.index);
+      } else if (packet.type === "finish") {
+        document.getElementById("deck").hidden = true;
+        fullButton.hidden = true;
+        const ended = document.createElement("p");
+        ended.className = "body";
+        ended.style.padding = "2rem";
+        ended.textContent = "Presentation ended.";
+        document.body.append(ended);
+        window.close();
+      }
+      return;
+    }
+    if (!presenting) return;
+    if (packet.type === "ready") {
+      connected = true;
+      connection("Connected to the slide display.", "Show audience window");
+      publishState();
+    } else if (packet.type === "navigate") {
+      show(packet.index);
+    } else if (packet.type === "build") {
+      chooseBuild(packet.build);
+    } else if (packet.type === "leaving") {
+      connected = false;
+      connection("The audience window disconnected.", "Reopen audience window");
+    }
+  }
+  window.addEventListener("message", event => {
+    const peer = audienceOnly ? window.opener : audienceWindow;
+    const matchingOrigin = event.origin === location.origin || (localFile && ["null","file://"].includes(event.origin));
+    if (peer && event.source === peer && matchingOrigin) receive(event.data);
+  });
+  function openAudience() {
+    if (connected && audienceWindow && !audienceWindow.closed) {
+      audienceWindow.focus();
+      publishState();
+      return;
+    }
+    const url = new URL(location.href);
+    url.hash = new URLSearchParams({audience:session, slide:String(current + 1), build:currentBuild}).toString();
+    audienceWindow = window.open(url.href, "audience_" + session, "popup=yes,width=1280,height=720,resizable=yes,scrollbars=yes");
+    connected = false;
+    if (audienceWindow) {
+      connection("Opening the slide display…", "Open audience window");
+    } else {
+      connection("Allow pop-ups for this deck, then open the audience window.", "Open audience window");
+    }
+  }
+  function startPresentation() {
+    presenting = true;
+    session = makeId();
+    openChannel();
+    openAudience(); // Keep the popup inside the original button gesture.
+    desk.hidden = false;
+    document.documentElement.classList.add("presenting");
+    document.title = "Presenter view — Verification engineering";
+    presentButton.querySelector("span").textContent = "End presentation";
+    presentButton.setAttribute("aria-expanded","true");
+    back.setAttribute("aria-controls","speaker-desk");
+    next.setAttribute("aria-controls","speaker-desk");
+    show(current, false);
+    watch = window.setInterval(() => {
+      if (audienceWindow && audienceWindow.closed) {
+        audienceWindow = null;
+        connected = false;
+        connection("The audience window is closed.", "Reopen audience window");
+      }
+    }, 900);
+  }
+  function endPresentation() {
+    send("finish");
+    if (audienceWindow && !audienceWindow.closed) audienceWindow.close();
+    clearInterval(watch);
+    channel?.close();
+    channel = null;
+    audienceWindow = null;
+    connected = false;
+    session = "";
+    lastSeen.clear();
+    presenting = false;
+    desk.hidden = true;
+    document.documentElement.classList.remove("presenting");
+    document.title = normalTitle;
+    presentButton.querySelector("span").textContent = "Presenter view";
+    presentButton.setAttribute("aria-expanded","false");
+    back.setAttribute("aria-controls","deck");
+    next.setAttribute("aria-controls","deck");
+    show(current, false);
+    presentButton.focus({preventScroll:true});
+  }
+  let fullCheck;
+  let hideTip;
+  function fullscreenFallback() {
+    const tip = document.getElementById("fullscreen-tip");
+    tip.textContent = "Use your browser’s full-screen command. On Mac, press Control–Command–F. On Windows, press F11.";
+    tip.hidden = false;
+    clearTimeout(hideTip);
+    hideTip = setTimeout(() => { tip.hidden = true; }, 6500);
+  }
+  function fullscreenChanged() {
+    clearTimeout(fullCheck);
+    document.getElementById("fullscreen-tip").hidden = true;
+    fullButton.textContent = document.fullscreenElement || document.webkitFullscreenElement ? "Exit full screen" : "Full screen";
+  }
+  async function toggleFullscreen() {
+    const root = document.documentElement;
+    clearTimeout(fullCheck);
+    fullCheck = setTimeout(fullscreenFallback, 1800);
+    try {
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      } else {
+        await (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+      }
+    } catch {
+      clearTimeout(fullCheck);
+      fullscreenFallback();
+    }
+  }
+  document.addEventListener("fullscreenchange", fullscreenChanged);
+  document.addEventListener("webkitfullscreenchange", fullscreenChanged);
+  presentButton.addEventListener("click", () => presenting ? endPresentation() : startPresentation());
+  audienceButton.addEventListener("click", openAudience);
+  fullButton.addEventListener("click", toggleFullscreen);
+  const resizePreviews = () => {
+    if (presenting) {
+      for (const frame of [preview,nextPreview]) frame.style.transform = "scale(" + frame.parentElement.clientWidth / 1280 + ")";
+    }
+  };
+  if (!audienceOnly && "ResizeObserver" in window) {
+    const observer = new ResizeObserver(resizePreviews);
+    observer.observe(preview.parentElement);
+    observer.observe(nextPreview.parentElement);
+  } else {
+    window.addEventListener("resize",resizePreviews);
+  }
+  window.addEventListener("pagehide", () => {
+    if (audienceOnly) send("leaving");
+    if (presenting) send("finish");
+  });
 
   const copy = document.getElementById("copy");
   const worksheet = document.getElementById("worksheet");
@@ -483,9 +875,21 @@
       announce.textContent = copyHint.textContent;
     }
   });
-  testBuild("original");
-  show(0, false);
+  if (audienceOnly) {
+    document.documentElement.classList.add("audience-view");
+    document.title = "Audience slides — Verification engineering";
+    talkNotes.remove();
+    desk.remove();
+    document.querySelector(".mast").remove();
+    document.querySelector(".nav").remove();
+    fullButton.hidden = !(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+    openChannel();
+  }
+  testBuild(audienceOnly && options.get("build") === "corrected" ? "corrected" : "original");
+  const firstSlide = audienceOnly ? Number(options.get("slide")) - 1 : 0;
+  show(Number.isInteger(firstSlide) && slides[firstSlide] ? firstSlide : 0, false);
   document.documentElement.classList.add("enhanced");
+  if (audienceOnly) send("ready");
 })();
 </script>
 <script type="text/plain" id="font-licenses">
