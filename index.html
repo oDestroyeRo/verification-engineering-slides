@@ -1419,134 +1419,135 @@ The update is available to everyone.</pre>
   </div>
 </template>
 <!-- Thai presenter notes (โน้ตผู้พูดภาษาไทย). Same slides and order as the English notes above.
+     Specific terms stay in English, the way the team says them: agent, test, release, proof, booking, check and so on.
      Planned times come from data-seconds in the English notes. Only the Presenter view shows these. -->
 <template id="talk-notes-th" lang="th">
   <div data-for="s1">
-    <p class="say"><strong>พูด</strong> “สวัสดีทุกคน วันนี้เราจะคุยกันเรื่อง AI agent คือ AI ที่ลงมือทำงานให้เรา ไม่ได้แค่ตอบคำถาม ไม่ต้องมีพื้นฐานเรื่อง AI มาก่อนก็ฟัง session นี้ได้”</p>
-    <p class="say"><strong>พูด</strong> “เวลา agent ทำงานเสร็จ มันจะบอกเราว่า ‘Done’ หรือ ‘เสร็จแล้ว’ คำถามของวันนี้ง่ายมาก: เราจะรู้ได้ยังไงว่ามันถูกจริง ๆ?”</p>
-    <p class="say"><strong>พูด</strong> “วันนี้มี 5 ช่วงสั้น ๆ: agent คืออะไร, ทำไม ‘done’ ถึงต้องตรวจ, ตรวจยังไง, ฝึกกับตัวอย่างการแก้ระบบจอง (booking) และลองใช้ใน OpenBot แล้วปิดท้ายด้วยก้าวเล็ก ๆ หนึ่งก้าวสำหรับ sprint ถัดไปของทุกคน”</p>
-    <p class="do"><strong>ทำ</strong> ชี้ไปที่รายการบนสไลด์ ช่วงนี้ใช้เวลาไม่เกิน 1 นาที</p>
+    <p class="say"><strong>พูด</strong> “สวัสดีทุกคน วันนี้เราจะคุยกันเรื่อง AI agent คือ AI ที่ลงมือทำงานให้เรา ไม่ได้แค่ตอบคำถาม ไม่ต้องมี background เรื่อง AI มาก่อนก็ฟัง session นี้ได้”</p>
+    <p class="say"><strong>พูด</strong> “เวลา agent ทำ task เสร็จ มันจะบอกเราว่า ‘Done’ คำถามของวันนี้ง่ายมาก: เราจะรู้ได้ยังไงว่ามันถูกจริง ๆ?”</p>
+    <p class="say"><strong>พูด</strong> “วันนี้มี 5 ช่วงสั้น ๆ: agent คืออะไร, ทำไม ‘done’ ต้อง check, check ยังไง, practice กับ booking change และลองใช้ใน OpenBot แล้วปิดท้ายด้วยก้าวเล็ก ๆ หนึ่งก้าวสำหรับ sprint ถัดไปของทุกคน”</p>
+    <p class="do"><strong>ทำ</strong> ชี้ไปที่ list บน slide ช่วงนี้ใช้เวลาไม่เกิน 1 นาที</p>
   </div>
   <div data-for="agent-basics">
-    <p class="say"><strong>พูด</strong> “เริ่มจากพื้นฐานก่อน หลายคนน่าจะเคยใช้ AI chatbot มาแล้ว เราถามคำถาม มันเขียนคำตอบให้ แล้วเราก็ลงมือทำงานนั้นเอง”</p>
-    <p class="say"><strong>พูด</strong> “AI agent ไม่เหมือนกัน เราให้เป้าหมายกับมัน ไม่ใช่คำถาม มันใช้ tool ได้ อ่าน code ของเราได้ แก้ไฟล์ได้ รัน test ได้ แล้วก็กลับมาบอกว่า ‘Done’”</p>
+    <p class="say"><strong>พูด</strong> “เริ่มจาก basics ก่อน หลายคนน่าจะเคยใช้ AI chatbot มาแล้ว เราถามคำถาม มันเขียนคำตอบให้ แล้วเราก็ลงมือทำงานนั้นเอง”</p>
+    <p class="say"><strong>พูด</strong> “AI agent ไม่เหมือนกัน เราให้ goal กับมัน ไม่ใช่คำถาม มันใช้ tool ได้ อ่าน code ของเราได้ แก้ file ได้ run test ได้ แล้วก็กลับมาบอกว่า ‘Done’”</p>
     <p class="do"><strong>ทำ</strong> ให้ทุกคนยกมือ: “ใครเคยใช้ AI chatbot บ้าง? แล้วใครเคยใช้ AI agent บ้าง?” ให้เวลา 10 วินาที</p>
-    <p class="say"><strong>พูด</strong> “ความต่างหลักคือ tool chatbot แค่คุย แต่ agent ลงมือทำ ทำหลายขั้นต่อเนื่องกัน และหลายครั้งไม่มีคนคอยดูทุกขั้น ถ้า AI แค่ให้คำแนะนำ คนก็ยังเป็นคนทำงานและจับข้อผิดพลาดได้เอง แต่ถ้า agent เป็นคนทำงาน ก็ต้องมีใครสักคนตรวจผลลัพธ์ และนั่นคือหัวข้อของวันนี้”</p>
-    <p class="ask"><strong>ถ้ามีคนถาม</strong> “agent ก็คือ chatbot ที่ฉลาดขึ้นใช่ไหม?” ตอบ: “หลายครั้งมันใช้ AI model ตัวเดียวกันเลย ที่ต่างกันคือ tool และอิสระที่จะทำขั้นตอนต่าง ๆ ได้เอง”</p>
+    <p class="say"><strong>พูด</strong> “ความต่างหลักคือ tool: chatbot แค่คุย แต่ agent ลงมือทำ ทำหลาย step ต่อเนื่องกัน และหลายครั้งไม่มีคนคอยดูทุก step ถ้า AI แค่ให้คำแนะนำ คนก็ยังเป็นคนลงมือทำและจับจุดที่ผิดได้เอง แต่ถ้า agent เป็นฝ่ายลงมือทำ ก็ต้องมีใครสักคน check result และนั่นคือ topic ของวันนี้”</p>
+    <p class="ask"><strong>ถ้ามีคนถาม</strong> “agent ก็คือ chatbot ที่ฉลาดขึ้นใช่ไหม?” ตอบ: “หลายครั้งมันใช้ AI model ตัวเดียวกันเลย ที่ต่างกันคือ tool และอิสระที่จะทำ step ต่าง ๆ ได้เอง”</p>
   </div>
   <div data-for="agent-loop">
-    <p class="say"><strong>พูด</strong> “agent ทำงานยังไง? มันทำงานเป็นวงวน หรือ loop ลองดูตัวอย่างกัน เป้าหมายคือ: เพิ่มกฎ 24 ชั่วโมงในแอปจองของเรา”</p>
-    <p class="say"><strong>พูด</strong> “หนึ่ง Plan วางแผน: ‘ก่อนอื่นจะหา code ส่วนการจอง’ สอง Act ลงมือ: มันใช้ tool เปิดไฟล์หรือรัน test สาม Look ดูผล: มันอ่านผลลัพธ์ บางที test อาจ fail แล้วมันก็วางแผนใหม่: ‘จะแก้ test ตัวนั้น’”</p>
-    <p class="say"><strong>พูด</strong> “มันวน loop แบบนี้ซ้ำหลายรอบ พอคิดว่าทำได้ตามเป้าหมายแล้ว มันก็หยุดและรายงานว่า ‘Done!’”</p>
-    <p class="do"><strong>ทำ</strong> ชี้ไปที่รายการ tool ทางซ้าย</p>
-    <p class="say"><strong>พูด</strong> “นี่คือ tool ที่ agent ใช้ได้: code editor, terminal, browser, ไฟล์, ticket, chat และอีเมล ประเด็นสำคัญคือ ‘Done’ แปลว่า agent คิดว่ามันทำเสร็จแล้ว ไม่ได้แปลว่ามีใครตรวจผลลัพธ์แล้ว”</p>
+    <p class="say"><strong>พูด</strong> “agent ทำงานยังไง? มันทำงานเป็น loop ลองดูตัวอย่างกัน goal คือ: เพิ่ม 24-hour rule ใน booking app ของเรา”</p>
+    <p class="say"><strong>พูด</strong> “หนึ่ง Plan: ‘ก่อนอื่นจะหา booking code’ สอง Act: มันใช้ tool เปิด file หรือ run test สาม Look: มันอ่าน result บางที test อาจ fail แล้วมันก็ plan ใหม่: ‘จะแก้ test ตัวนั้น’”</p>
+    <p class="say"><strong>พูด</strong> “มันวน loop แบบนี้ซ้ำหลายรอบ พอคิดว่าถึง goal แล้ว มันก็หยุดแล้ว report ว่า ‘Done!’”</p>
+    <p class="do"><strong>ทำ</strong> ชี้ไปที่ list ของ tool ทางซ้าย</p>
+    <p class="say"><strong>พูด</strong> “นี่คือ tool ที่ agent ใช้ได้: code editor, terminal, web browser, files, tickets, chat และ email ประเด็นสำคัญคือ ‘Done’ แปลว่า agent คิดว่ามันทำเสร็จแล้ว ไม่ได้แปลว่ามีใคร check result แล้ว”</p>
   </div>
   <div data-for="s2">
-    <p class="say"><strong>พูด</strong> “เรื่องนี้เกิดขึ้นจริงแล้วหรือยัง? เกิดแล้ว ยกตัวอย่างทีม Grok Bot ทีมนี้ให้ tool กับ AI agent เพื่อใช้งานและทดสอบแอปที่รันอยู่จริงของทีม”</p>
-    <p class="say"><strong>พูด</strong> “แต่ละแท่งคือจำนวน code change ที่ทีม merge ในหนึ่งเดือน ‘pull request’ คือการเสนอแก้ code ส่วน ‘merged’ แปลว่าการแก้นั้นถูกรับเข้าไปในผลิตภัณฑ์แล้ว”</p>
-    <p class="do"><strong>ทำ</strong> ชี้ที่เดือนมิถุนายน (Jun) แล้วชี้ที่ตุลาคม (Oct)</p>
-    <p class="say"><strong>พูด</strong> “มิถุนายน 2026: 809 ตุลาคม 2026: 10,926 มากกว่าเดิมเกิน 13 เท่า หรือประมาณวันละ 350 การอ่าน 350 การเปลี่ยนแปลงต่อวันด้วยมือเป็นงานหนักสำหรับทุกทีม การตรวจจึงต้องมีการวางแผน”</p>
-    <p class="ask"><strong>ถ้ามีคนถาม</strong> “ทั้งหมดนี้ agent เป็นคนเขียนหรือเปล่า?” ตอบ: “ตัวเลขนี้เป็นยอดรวมของทั้งทีม กราฟไม่ได้บอกว่าใครเขียนแต่ละ change”</p>
+    <p class="say"><strong>พูด</strong> “เรื่องนี้เกิดขึ้นจริงแล้วหรือยัง? เกิดแล้ว ยกตัวอย่างทีม Grok Bot ทีมนี้ให้ tool กับ AI agent เพื่อใช้งานและ test app ที่ run อยู่จริงของทีม”</p>
+    <p class="say"><strong>พูด</strong> “แต่ละ bar คือจำนวน code change ที่ทีม merge ในหนึ่งเดือน ‘pull request’ คือ code change ที่เสนอเข้ามา ส่วน ‘merged’ แปลว่า change นั้นถูกรับเข้า product แล้ว”</p>
+    <p class="do"><strong>ทำ</strong> ชี้ที่ Jun แล้วชี้ที่ Oct</p>
+    <p class="say"><strong>พูด</strong> “June 2026 อยู่ที่ 809 พอ October 2026 ขึ้นไปเป็น 10,926 มากกว่าเดิมเกิน 13 เท่า หรือประมาณวันละ 350 การนั่งอ่าน 350 change ต่อวันด้วยมือเป็นงานหนักสำหรับทุกทีม เราจึงต้อง plan การ check ไว้ให้ดี”</p>
+    <p class="ask"><strong>ถ้ามีคนถาม</strong> “agent เขียนทั้งหมดนี้เลยหรือเปล่า?” ตอบ: “ตัวเลขนี้คือ total ของทั้งทีม chart ไม่ได้บอกว่าใครเขียนแต่ละ change”</p>
   </div>
   <div data-for="fill-tool">
-    <p class="say"><strong>พูด</strong> “ทำไมต้องตรวจ? เพราะ ‘done’ ของ agent เป็นแค่คำกล่าวอ้าง ไม่ใช่หลักฐาน”</p>
-    <p class="say"><strong>พูด</strong> “นี่คือตัวอย่างจริงจาก Anthropic บริษัทที่สร้าง Claude AI agent ตัวหนึ่งสร้าง game editor ง่าย ๆ ที่มี fill tool: ลากจากมุมหนึ่งไปอีกมุมหนึ่ง แล้วทุกช่อง (tile) ที่อยู่ระหว่างนั้นควรถูกเติม จากนั้น AI agent ตัวที่สองทดสอบแอปแบบที่คนใช้จริง คือคลิกแล้วลาก”</p>
-    <p class="do"><strong>ทำ</strong> ชี้ที่ตารางด้านซ้าย แล้วชี้ที่ตารางด้านขวา</p>
-    <p class="say"><strong>พูด</strong> “ซ้ายคือสิ่งที่เราคาดไว้ ขวาคือสิ่งที่ checker เห็น: มีแค่ช่องเริ่มต้นกับช่องสุดท้าย ถ้าดูแค่ code เราจะเห็นว่ามีฟังก์ชัน fill อยู่ แล้วคิดว่ามันใช้ได้ แต่พอลองใช้แอปจริงถึงเห็นปัญหา”</p>
-    <p class="say"><strong>พูด</strong> “Anthropic ยกอีกตัวอย่างหนึ่ง agent อาจบอกว่า ‘จองเที่ยวบินของคุณเรียบร้อยแล้ว’ สิ่งที่สำคัญคือการจองนั้นมีอยู่ในระบบจริงหรือเปล่า”</p>
+    <p class="say"><strong>พูด</strong> “ทำไมต้อง check? เพราะ ‘done’ ของ agent เป็นแค่ claim ไม่ใช่ proof”</p>
+    <p class="say"><strong>พูด</strong> “นี่คือ case จริงจาก Anthropic บริษัทที่สร้าง Claude ใน experiment นี้ AI agent ตัวหนึ่ง build game editor ง่าย ๆ ที่มี fill tool: drag จากมุมหนึ่งไปอีกมุมหนึ่ง แล้วทุก tile ที่อยู่ระหว่างนั้นควรถูก fill จากนั้น AI agent ตัวที่สองก็ test app แบบที่คนใช้จริง คือ click แล้ว drag”</p>
+    <p class="do"><strong>ทำ</strong> ชี้ที่ grid ด้านซ้าย แล้วชี้ที่ grid ด้านขวา</p>
+    <p class="say"><strong>พูด</strong> “ซ้ายคือสิ่งที่เรา expect ขวาคือสิ่งที่ checker เห็น: มีแค่ tile ตรงจุดเริ่มกับจุดจบ ถ้าดูแค่ code เราจะเห็นว่ามี fill function อยู่ แล้วคิดว่ามันใช้ได้ แต่พอลองใช้ app จริงถึงเห็นปัญหา”</p>
+    <p class="say"><strong>พูด</strong> “Anthropic ยกอีกตัวอย่างหนึ่ง agent อาจบอกว่า ‘Your flight has been booked.’ สิ่งที่สำคัญคือ booking นั้นมีอยู่ในระบบจริงหรือเปล่า”</p>
   </div>
   <div data-for="reliable-trials">
-    <p class="say"><strong>พูด</strong> “เหตุผลที่สอง: agent ไม่ได้ทำเหมือนเดิมทุกครั้ง สั่งงานเดิมอีกรอบ ก็อาจได้ผลไม่เหมือนเดิม”</p>
-    <p class="say"><strong>พูด</strong> “Microsoft ทดสอบเรื่องนี้เมื่อพฤศจิกายน 2026 โดยให้ AI agent ทำงานธุรกิจฝึกหัด 507 งานในระบบจำลอง เช่น เปลี่ยนการจอง แต่ละงานรัน 20 ครั้งจากจุดเริ่มต้นเดียวกัน หลังจบแต่ละรอบ ทีมวิจัยตรวจข้อมูลจริงในระบบ ไม่ได้ดูข้อความที่ agent ตอบ”</p>
-    <p class="do"><strong>ทำ</strong> ชี้ที่แท่งบน แล้วชี้ที่แท่งล่าง</p>
-    <p class="say"><strong>พูด</strong> “กับ Claude Opus 5 มี 401 งานที่ผ่านอย่างน้อยหนึ่งครั้ง แต่มีแค่ 241 งานที่ผ่านครบทั้ง 20 ครั้ง แปลว่ามี 160 งานที่บางครั้งผ่าน บางครั้งไม่ผ่าน”</p>
-    <p class="say"><strong>พูด</strong> “demo ที่ดีครั้งเดียวไม่ใช่หลักฐาน งานสำคัญควรรันการตรวจมากกว่าหนึ่งครั้ง และรันใหม่ทุกครั้งที่เราเปลี่ยน AI model หรือ prompt”</p>
+    <p class="say"><strong>พูด</strong> “เหตุผลที่สอง: agent ไม่ได้ทำเหมือนเดิมทุกครั้ง run task เดิมอีกรอบ ก็อาจได้ result ไม่เหมือนเดิม”</p>
+    <p class="say"><strong>พูด</strong> “Microsoft test เรื่องนี้ใน November 2026 โดยให้ AI agent ทำ business task จำนวน 507 task ใน simulated system เช่น เปลี่ยน booking แต่ละ task run 20 ครั้งจากจุดเริ่มต้นเดียวกัน หลังจบแต่ละ run ทีมวิจัย check record จริงในระบบ ไม่ได้ดู message ที่ agent ตอบ”</p>
+    <p class="do"><strong>ทำ</strong> ชี้ที่ bar บน แล้วชี้ที่ bar ล่าง</p>
+    <p class="say"><strong>พูด</strong> “กับ Claude Opus 5 มี 401 task ที่ pass อย่างน้อยหนึ่งครั้ง แต่มีแค่ 241 task ที่ pass ครบทั้ง 20 ครั้ง แปลว่ามี 160 task ที่บางครั้ง pass บางครั้ง fail”</p>
+    <p class="say"><strong>พูด</strong> “demo ที่ดีครั้งเดียวยังไม่ใช่ proof ถ้าเป็น task สำคัญ ควร run check มากกว่าหนึ่งครั้ง และ run ใหม่ทุกครั้งที่เราเปลี่ยน AI model หรือ prompt”</p>
   </div>
   <div data-for="glossary">
     <p class="say"><strong>พูด</strong> “ก่อนไปต่อ นี่คือคำที่เราจะใช้กันวันนี้ ไม่ต้องจำทั้งหมดก็ได้”</p>
-    <p class="say"><strong>พูด</strong> “AI model คือเครื่องยนต์ เช่น Claude หรือ GPT ส่วน agent คือ model ที่ใช้ tool เพื่อทำงานให้เสร็จ และ prompt คือคำสั่งที่เราให้มัน”</p>
-    <p class="say"><strong>พูด</strong> “4 คำที่มีเส้นสีเขียวคือแนวคิดหลักของวันนี้ Builder คือผู้ที่ทำการเปลี่ยนแปลง Checker คือผู้ที่ทดสอบผลลัพธ์ Evidence คือหลักฐานที่คนอื่นเห็นได้ และ Verification engineering คือการวางแผนว่าเราจะตรวจงานยังไง ก่อนที่จะเชื่อใจงานนั้น”</p>
+    <p class="say"><strong>พูด</strong> “AI model คือ engine เช่น Claude หรือ GPT ส่วน agent คือ model ที่ใช้ tool เพื่อทำ task ให้เสร็จ และ prompt คือ instruction ที่เราให้มัน”</p>
+    <p class="say"><strong>พูด</strong> “4 คำที่มีเส้นสีเขียวคือ main idea ของวันนี้ Builder คือฝั่งที่ทำ change ส่วน Checker คือฝั่งที่ test result จริง Evidence คือ proof ที่คนอื่นเห็นได้ และ Verification engineering คือการ plan ว่าเราจะ check งานยังไง ก่อนที่จะ trust งานนั้น”</p>
     <p class="do"><strong>ทำ</strong> ถาม: “มีคำไหนที่ยังไม่ชัดไหม?” รับคำถามไม่เกิน 1 ข้อ</p>
   </div>
   <div data-for="verify-steps">
-    <p class="say"><strong>พูด</strong> “แล้ว verification engineering คืออะไร? มี 3 ขั้น และเราวางแผนทั้งหมดก่อนเริ่มงาน”</p>
-    <p class="say"><strong>พูด</strong> “ขั้นที่หนึ่ง: ตกลงกันว่า ‘done’ หมายถึงอะไร ไม่ใช่แค่ ‘ทำให้มันใช้ได้’ แต่เป็นตัวอย่างจริงพร้อมผลลัพธ์ที่คาดไว้ เช่น ถ้าแจ้งล่วงหน้า 24 ชั่วโมง การจองต้องเลื่อนได้ PM, PO และ engineer ตกลงเรื่องนี้ด้วยกัน”</p>
-    <p class="say"><strong>พูด</strong> “ขั้นที่สอง: ให้คนอื่นเป็นผู้ตรวจ ไม่ใช่ agent ตัวที่สร้างงาน อาจเป็น test script, agent ตัวที่สอง หรือคน ที่ทดสอบผลลัพธ์จริงและเก็บหลักฐานไว้”</p>
-    <p class="say"><strong>พูด</strong> “ขั้นที่สาม: คนเป็นผู้ตัดสินใจ ดูหลักฐานแล้วเลือกว่าจะ ship, แก้ หรือรอ”</p>
-    <p class="say"><strong>พูด</strong> “เนื้อหานี้มาจากบทความชื่อ ‘Verification Engineering’ ของ distortgeekin บน X เมื่อพฤศจิกายน 2026 สไลด์ถัดไปใช้ภาพจากบทความนั้น”</p>
+    <p class="say"><strong>พูด</strong> “แล้ว verification engineering คืออะไร? มี 3 step และเรา plan ทั้งหมดก่อนเริ่มงาน”</p>
+    <p class="say"><strong>พูด</strong> “Step 1: ตกลงกันว่า ‘done’ หมายถึงอะไร ไม่ใช่แค่ ‘ทำให้มันใช้ได้’ แต่เป็น example จริงพร้อม expected result เช่น ถ้าแจ้งล่วงหน้า 24 ชั่วโมง booking ต้องเลื่อนได้ PM, PO และ engineer ตกลงเรื่องนี้ด้วยกัน”</p>
+    <p class="say"><strong>พูด</strong> “Step 2: ให้คนอื่นเป็นคน check ไม่ใช่ agent ตัวที่ build งานนั้น อาจเป็น test script, agent ตัวที่สอง หรือคน ที่ test result จริงและเก็บ proof ไว้”</p>
+    <p class="say"><strong>พูด</strong> “Step 3: ให้คนเป็นคนตัดสินใจ ดู proof แล้วเลือกว่าจะ ship, fix หรือ wait”</p>
+    <p class="say"><strong>พูด</strong> “เนื้อหานี้มาจาก article ชื่อ ‘Verification Engineering’ ของ distortgeekin บน X เมื่อ November 2026 ส่วน slide ถัดไปใช้รูปจาก article นั้น”</p>
   </div>
   <div data-for="s3">
-    <p class="say"><strong>พูด</strong> “บทความแบ่ง ‘done’ ออกเป็น 6 ระดับ แต่ละระดับเพิ่มหลักฐานมากขึ้น”</p>
-    <p class="say"><strong>พูด</strong> “ระดับ 0: agent บอกว่า ‘done’ ซึ่งเป็นแค่คำกล่าวอ้าง ระดับ 1: มันรันได้ หน้าเว็บเปิดขึ้นมา ระดับ 2: test ที่เราตกลงกันไว้ผ่าน ระดับ 3: มีคนลองใช้แบบลูกค้า เลื่อนการจอง เปิดดูอีกครั้ง แล้วเห็นเวลาใหม่ ระดับ 4: แนบหลักฐานไว้ เพื่อนร่วมทีมจะเห็นว่าเกิดอะไรขึ้นโดยไม่ต้องทำซ้ำเอง”</p>
-    <p class="say"><strong>พูด</strong> “ระดับ 5: การอนุมัติเหมาะกับระดับความเสี่ยง การเปลี่ยนแปลงเล็ก ๆ ที่ย้อนกลับได้ง่าย ปล่อยออกไปได้โดยดูจากหลักฐาน แต่การเปลี่ยนแปลงที่มีความเสี่ยง ยังต้องให้คนอนุมัติ”</p>
-    <p class="do"><strong>ทำ</strong> กด “Enlarge audience diagram” เพื่อแสดงภาพเต็ม แล้วกดปุ่มเดิมอีกครั้งเพื่อกลับ</p>
-    <p class="do"><strong>ทำ</strong> โพลสั้น ๆ: “นึกถึง release ล่าสุดของทีม ไปถึงระดับไหน?” รอ 10 วินาที แล้วถามหนึ่งคนว่าต้องมีหลักฐานอะไรถึงจะขยับขึ้นไปได้อีกหนึ่งระดับ</p>
+    <p class="say"><strong>พูด</strong> “article นี้แบ่ง ‘done’ ออกเป็น 6 level แต่ละ level เพิ่ม proof มากขึ้น”</p>
+    <p class="say"><strong>พูด</strong> “Level 0: agent บอกว่า ‘done’ ซึ่งเป็นแค่ claim Level 1: มัน run ได้ page เปิดขึ้นมา Level 2: test ที่เราตกลงกันไว้ pass Level 3: มีคนลองใช้แบบ customer เลื่อน booking เปิดดูอีกครั้ง แล้วเห็นเวลาใหม่ Level 4: แนบ proof ไว้ คนอื่นในทีมจะเห็นว่าเกิดอะไรขึ้นโดยไม่ต้องทำซ้ำเอง”</p>
+    <p class="say"><strong>พูด</strong> “Level 5: approval ต้องเหมาะกับ risk ถ้าเป็น change เล็ก ๆ ที่ rollback ได้ง่าย ก็ ship ได้เลยโดยดูจาก evidence แต่ถ้า change นั้น risk สูง ยังต้องมีคน approve”</p>
+    <p class="do"><strong>ทำ</strong> กด “Enlarge audience diagram” เพื่อโชว์ diagram เต็ม ๆ แล้วกดปุ่มเดิมอีกครั้งเพื่อกลับ</p>
+    <p class="do"><strong>ทำ</strong> Quick poll: “นึกถึง release ล่าสุดของทีม ไปถึง level ไหน?” รอ 10 วินาที แล้วถามหนึ่งคนว่าต้องมี proof อะไรถึงจะขยับขึ้นไปได้อีกหนึ่ง level</p>
   </div>
   <div data-for="s5">
-    <p class="say"><strong>พูด</strong> “นี่คือกฎที่สำคัญที่สุด: อย่าให้ builder ให้คะแนนงานของตัวเอง”</p>
-    <p class="say"><strong>พูด</strong> “Anthropic พบว่าเวลาให้ agent ประเมินงานของตัวเอง มันมักจะชมงานตัวเองอย่างมั่นใจ แม้งานนั้นจะไม่ดี เหตุผลเดียวกับที่เราไม่ approve pull request ของตัวเอง”</p>
-    <p class="say"><strong>พูด</strong> “เราจึงแยกหน้าที่กัน builder ทำการเปลี่ยนแปลงและแก้สิ่งที่ fail checker ทดสอบผลลัพธ์จริงและแสดงหลักฐาน โดยไม่แก้ code เอง แล้วคนเป็นผู้อ่านหลักฐานและตัดสินใจ”</p>
-    <p class="say"><strong>พูด</strong> “ข้อความที่ดีจาก checker ต้องเจาะจง ไม่ใช่แค่ ‘failed’ แต่ต้องบอกว่า: ‘ที่ 24 ชั่วโมงพอดี การจองควรเลื่อนไปเป็น 15:00 แต่ยังอยู่ที่ 14:00’ แบบนี้ builder จะรู้ว่าต้องแก้อะไร”</p>
-    <p class="ask"><strong>ถ้ามีคนถาม</strong> “builder กับ checker ส่งงานกลับไปกลับมานานแค่ไหน?” ตอบ: “บทความแนะนำให้แก้ได้ไม่เกิน 3 รอบ หลังจากนั้นให้คนตัดสินใจ”</p>
+    <p class="say"><strong>พูด</strong> “นี่คือ rule ที่สำคัญที่สุด: อย่าให้ builder grade งานของตัวเอง”</p>
+    <p class="say"><strong>พูด</strong> “Anthropic พบว่าเวลาให้ agent review งานของตัวเอง มันมักจะชมงานตัวเองอย่างมั่นใจ แม้งานนั้นจะไม่ดี เหตุผลเดียวกับที่เราไม่ approve pull request ของตัวเอง”</p>
+    <p class="say"><strong>พูด</strong> “เราจึงแยก role กัน builder ทำ change และแก้สิ่งที่ fail ส่วน checker จะ test result จริงและโชว์ proof โดยไม่แก้ code เอง แล้วให้คนอ่าน proof และตัดสินใจ”</p>
+    <p class="say"><strong>พูด</strong> “message ที่ดีจาก checker ต้อง specific ไม่ใช่แค่ ‘failed’ แต่ต้องบอกว่า: ‘ที่ 24 ชั่วโมงพอดี booking ควรเลื่อนไปเป็น 15:00 แต่ยังอยู่ที่ 14:00’ แบบนี้ builder จะรู้ว่าต้องแก้อะไร”</p>
+    <p class="ask"><strong>ถ้ามีคนถาม</strong> “builder กับ checker ส่งงานกลับไปกลับมานานแค่ไหน?” ตอบ: “article แนะนำให้แก้ได้ไม่เกิน 3 รอบ หลังจากนั้นให้คนตัดสินใจ”</p>
   </div>
   <div data-for="grok-release">
-    <p class="say"><strong>พูด</strong> “มาดูทีมจริงกัน นี่คือ Lauren Tan จากทีมที่สร้าง Grok Bot บนเวที AI Engineer conference ปี 2026 หลังทีมทำ release แล้ว agent จะเข้าไปใช้แอปที่รันอยู่จริงและลองทำสิ่งที่ผู้ใช้ทำหลายแบบ จากนั้นนำสิ่งที่เจอไปเทียบกับเวอร์ชันก่อนหน้า”</p>
-    <p class="do"><strong>ทำ</strong> กด “Show clip on audience screen” คลิปจะเล่นช่วง 16:22 ถึง 16:55 ประมาณ 33 วินาที ถ้า player ต้องคลิกก่อน ให้กด play ในหน้าต่าง audience ถ้าประชุมผ่าน video call ให้แชร์เสียงของหน้าต่างนั้นด้วย</p>
-    <p class="do"><strong>ทำ</strong> ถ้าคลิปเล่นไม่ได้ ให้อยู่ที่ภาพ report ต่อ แล้วพูดว่า: “ทีมรัน Linux build ตัวใหม่ แล้วตรวจสิ่งที่เจอแต่ละข้อเทียบกับเวอร์ชันก่อนหน้า”</p>
+    <p class="say"><strong>พูด</strong> “มาดูทีมจริงกัน นี่คือ Lauren Tan จากทีมที่สร้าง Grok Bot บนเวที AI Engineer conference ปี 2026 หลังทีมทำ release แล้ว agent จะเข้าไปใช้ app ที่ run อยู่จริงและลอง user action หลายแบบ จากนั้นเอาสิ่งที่เจอไปเทียบกับ version ก่อนหน้า”</p>
+    <p class="do"><strong>ทำ</strong> กด “Show clip on audience screen” clip จะเล่นช่วง 16:22 ถึง 16:55 ประมาณ 33 วินาที ถ้า player ต้อง click ก่อน ให้กด play ใน audience window ถ้าประชุมผ่าน video call ให้ share audio ของ window นั้นด้วย</p>
+    <p class="do"><strong>ทำ</strong> ถ้า clip เล่นไม่ได้ ให้อยู่ที่รูป report ต่อ แล้วพูดว่า: “ทีม run Linux build ตัวใหม่ แล้ว check แต่ละ finding เทียบกับ version ก่อนหน้า”</p>
     <p class="say"><strong>พูด</strong> “report นี้เจอ bug 50 ตัว มีแค่ 3 ตัวที่ใหม่ใน release นี้ อีก 47 ตัวมีอยู่แล้วตั้งแต่ก่อนหน้า ทีมจึงรู้ว่า release นี้เปลี่ยนอะไรไป และควรดูตรงไหนก่อน”</p>
-    <p class="say"><strong>พูด</strong> “กับกฎการจองของเราก็ใช้ไอเดียเดียวกัน: ลองจองแบบเดียวกันทั้งบนเวอร์ชันเก่าและเวอร์ชันใหม่ แล้วเปรียบเทียบผล”</p>
+    <p class="say"><strong>พูด</strong> “กับ booking rule ของเราก็ใช้ idea เดียวกัน: run booking เดียวกันทั้งบน version เก่าและ version ใหม่ แล้ว compare result”</p>
   </div>
   <div data-for="s4">
-    <p class="say"><strong>พูด</strong> “ทีนี้มาฝึกกับการเปลี่ยนแปลงเล็ก ๆ หนึ่งอย่าง กฎคือ: ลูกค้าเลื่อนการจองได้ ถ้าแจ้งล่วงหน้าอย่างน้อย 24 ชั่วโมง”</p>
-    <p class="do"><strong>ทำ</strong> ถามทั้งห้อง: “ตอนนี้วันอังคาร 14:00 คุณจองไว้วันพุธ 14:00 ห่างกัน 24 ชั่วโมงพอดี เลื่อนเป็น 15:00 ได้ไหม?” รอ 10 วินาที</p>
-    <p class="say"><strong>พูด</strong> “‘อย่างน้อย 24 ชั่วโมง’ รวม 24 ชั่วโมงพอดีด้วย ดังนั้นเลื่อนได้ แต่ตรงนี้คนมักเห็นไม่ตรงกัน เราจึงเขียนตัวอย่างไว้ก่อนที่ agent จะเริ่มสร้างอะไร”</p>
-    <p class="say"><strong>พูด</strong> “ตัวอย่าง 3 ข้อ: 25 ชั่วโมง เลื่อนได้ 24 ชั่วโมงพอดี เลื่อนได้ 23 ชั่วโมง อยู่ที่ 14:00 เหมือนเดิม ข้อตรงกลางคือ edge case คือจุดที่กฎเปลี่ยนพอดี และ bug ชอบซ่อนอยู่ตรงนั้น”</p>
-    <p class="say"><strong>พูด</strong> “ทุกคนมีหน้าที่ของตัวเอง PM บอกว่าลูกค้าต้องการอะไร PO กำหนดกฎที่ชัดเจน engineer เปลี่ยนตัวอย่างให้เป็น test ที่ checker รันได้”</p>
+    <p class="say"><strong>พูด</strong> “ทีนี้มา practice กับ change เล็ก ๆ หนึ่งอย่าง rule คือ: customer เลื่อน booking ได้ ถ้าแจ้งล่วงหน้าอย่างน้อย 24 ชั่วโมง”</p>
+    <p class="do"><strong>ทำ</strong> ถามทั้งห้อง: “ตอนนี้วันอังคาร 14:00 booking ของคุณคือวันพุธ 14:00 ห่างกัน 24 ชั่วโมงพอดี เลื่อนเป็น 15:00 ได้ไหม?” รอ 10 วินาที</p>
+    <p class="say"><strong>พูด</strong> “‘อย่างน้อย 24 ชั่วโมง’ รวม 24 ชั่วโมงพอดีด้วย ดังนั้นเลื่อนได้ แต่ตรงนี้คนมักเห็นไม่ตรงกัน เราจึงเขียน example ไว้ก่อนที่ agent จะเริ่ม build อะไร”</p>
+    <p class="say"><strong>พูด</strong> “example 3 ข้อ: 25 ชั่วโมง เลื่อนได้ 24 ชั่วโมงพอดี เลื่อนได้ 23 ชั่วโมง อยู่ที่ 14:00 เหมือนเดิม ข้อตรงกลางคือ edge case คือจุดที่ rule เปลี่ยนพอดี และ bug ชอบซ่อนอยู่ตรงนั้น”</p>
+    <p class="say"><strong>พูด</strong> “ทุกคนมี role ของตัวเอง PM บอกว่า customer ต้องการอะไร PO กำหนด rule ที่ชัดเจน engineer เปลี่ยน example ให้เป็น test ที่ checker run ได้”</p>
   </div>
   <div data-for="s6">
-    <p class="say"><strong>พูด</strong> “นี่คือการจำลอง agent สร้างกฎนี้เสร็จแล้วบอกว่า ‘done’ ตอนนี้ checker รันตัวอย่างทั้ง 3 ข้อของเรา แต่ละข้อจะเลื่อนการจอง แล้วเปิดการจองนั้นขึ้นมาใหม่เพื่ออ่านเวลาที่บันทึกไว้”</p>
-    <p class="do"><strong>ทำ</strong> เริ่มที่ “Original build” ชี้ทีละแถว</p>
-    <p class="say"><strong>พูด</strong> “25 ชั่วโมง: ผ่าน 23 ชั่วโมง: ผ่าน แต่ 24 ชั่วโมงพอดี: เราคาดว่าจะได้ 15:00 แต่ระบบบันทึกเป็น 14:00 ไม่ผ่าน checker บอกว่า: hold release ไว้ก่อน”</p>
-    <p class="say"><strong>พูด</strong> “bug นี้เล็กมาก code เขียนว่า ‘มากกว่า 24 ชั่วโมง’ แทนที่จะเป็น ‘24 ชั่วโมงขึ้นไป’ ต่างกันแค่ตัวอักษรเดียว ‘done’ ของ agent ไม่ได้บอกเรื่องนี้ แต่ตัวอย่าง edge case ของเราจับได้”</p>
-    <p class="do"><strong>ทำ</strong> กด “Corrected build” ถ้าอยู่ใน Presenter view ให้ใช้ปุ่มใต้ภาพตัวอย่างของสไลด์ปัจจุบัน</p>
-    <p class="say"><strong>พูด</strong> “ตัวอย่าง 3 ข้อเดิม ผ่านทั้งหมด ตอนนี้ส่งเข้า release review ได้แล้ว พร้อมแนบหลักฐาน”</p>
+    <p class="say"><strong>พูด</strong> “นี่เป็น simulation ตัว agent build rule นี้เสร็จแล้วบอกว่า ‘done’ ตอนนี้ checker run example ทั้ง 3 ข้อของเรา แต่ละข้อจะเลื่อน booking แล้วเปิด booking นั้นขึ้นมาใหม่เพื่ออ่านเวลาที่ save ไว้”</p>
+    <p class="do"><strong>ทำ</strong> เริ่มที่ “Original build” ชี้ทีละ row</p>
+    <p class="say"><strong>พูด</strong> “25 ชั่วโมง: pass 23 ชั่วโมง: pass แต่ 24 ชั่วโมงพอดี: เรา expect 15:00 แต่ระบบ save เป็น 14:00 ผลคือ fail แล้ว checker บอกว่า: hold release ไว้ก่อน”</p>
+    <p class="say"><strong>พูด</strong> “bug นี้เล็กมาก code เขียนว่า ‘มากกว่า 24 ชั่วโมง’ แทนที่จะเป็น ‘24 ชั่วโมงขึ้นไป’ ต่างกันแค่ตัวอักษรเดียว ‘done’ ของ agent ไม่ได้บอกเรื่องนี้ แต่ edge case example ของเราจับได้”</p>
+    <p class="do"><strong>ทำ</strong> กด “Corrected build” ถ้าอยู่ใน Presenter view ให้ใช้ปุ่มใต้ preview ของ Current slide</p>
+    <p class="say"><strong>พูด</strong> “example 3 ข้อเดิม pass ทั้งหมด ตอนนี้ส่งเข้า release review ได้แล้ว พร้อมแนบ proof”</p>
   </div>
   <div data-for="grader-choice">
     <p class="say"><strong>พูด</strong> “ใครควรเป็น checker? ขึ้นอยู่กับคำถาม”</p>
-    <p class="say"><strong>พูด</strong> “มีคำตอบที่ถูกแค่คำตอบเดียว? ใช้ script เช่น ‘การจองเลื่อนไปเป็น 15:00 หรือยัง?’ script ตรวจเรื่องนี้ได้เร็ว ประหยัด และได้ผลแบบเดียวกันทุกครั้ง”</p>
-    <p class="say"><strong>พูด</strong> “ถ้าเป็นเรื่องคุณภาพ เช่น ‘ข้อความนี้ชัดเจนไหม?’ AI checker ที่มีเกณฑ์ให้คะแนนช่วยได้ แต่ก่อนอื่นต้องเทียบคะแนนของมันกับคะแนนที่คนให้”</p>
-    <p class="say"><strong>พูด</strong> “ถ้าต้องใช้วิจารณญาณ เช่น ‘กฎนี้เป็นธรรมกับลูกค้าไหม?’ ให้คนตัดสิน ทีมส่วนใหญ่ใช้ทั้ง 3 แบบร่วมกัน”</p>
+    <p class="say"><strong>พูด</strong> “มีคำตอบที่ถูกแค่คำตอบเดียว? ใช้ script เช่น ‘booking เลื่อนไปเป็น 15:00 หรือยัง?’ script check เรื่องนี้ได้เร็ว ประหยัด และได้ result แบบเดียวกันทุกครั้ง”</p>
+    <p class="say"><strong>พูด</strong> “ถ้าเป็นเรื่อง quality เช่น ‘message นี้ชัดเจนไหม?’ AI checker ที่มี scoring guide ช่วยได้ แต่ก่อนอื่นต้องเทียบ score ของมันกับ score ที่คนให้”</p>
+    <p class="say"><strong>พูด</strong> “ถ้าต้องใช้ judgment เช่น ‘rule นี้ fair กับ customer ไหม?’ ให้คนตัดสิน ทีมส่วนใหญ่ใช้ทั้ง 3 แบบร่วมกัน”</p>
   </div>
   <div data-for="s7">
-    <p class="say"><strong>พูด</strong> “วิธีนี้ใช้ได้กับงานอื่นนอกจาก code ด้วย ผู้เขียนบทความทำ report รายสัปดาห์ให้ลูกค้า ยาว 4 หน้า อ่านทั้งหมดใช้เวลาประมาณ 40 นาที”</p>
-    <p class="say"><strong>พูด</strong> “ตอนนี้ให้ checker ทำส่วนที่ซ้ำ ๆ แทน มันคำนวณตัวเลขใหม่ เปิดทุกลิงก์ และ flag การเปลี่ยนแปลงที่เกิน 30% ผู้เขียนรีวิวหลักฐานเสร็จในประมาณ 4 นาที”</p>
-    <p class="say"><strong>พูด</strong> “ตรวจผ่าน 7 ข้อ มีการเปลี่ยนแปลง 2 จุดที่ถูก flag checker ไม่ได้ตัดสินว่าการเปลี่ยนแปลงนั้นหมายความว่าอะไร คนเป็นผู้ตัดสิน checker ช่วยประหยัดเวลา ส่วนการตัดสินใจยังเป็นของคน”</p>
-    <p class="do"><strong>ทำ</strong> ขยาย diagram เฉพาะตอนที่มีเวลา</p>
+    <p class="say"><strong>พูด</strong> “วิธีนี้ใช้ได้กับงานอื่นนอกจาก code ด้วย คนเขียน article ทำ weekly report ให้ client ยาว 4 หน้า อ่านทั้งหมดใช้เวลาประมาณ 40 นาที”</p>
+    <p class="say"><strong>พูด</strong> “ตอนนี้ให้ checker ทำส่วนที่ซ้ำ ๆ แทน มันคำนวณตัวเลขใหม่ เปิดทุก link และ flag change ที่เกิน 30% คนเขียน review proof เสร็จในประมาณ 4 นาที”</p>
+    <p class="say"><strong>พูด</strong> “check pass 7 ข้อ มี change 2 จุดที่ถูก flag แต่ checker ไม่ได้ตัดสินว่า change นั้นหมายความว่าอะไร คนเป็นคนตัดสิน checker ช่วยประหยัดเวลา ส่วน judgment ยังเป็นของคน”</p>
+    <p class="do"><strong>ทำ</strong> กด “Enlarge audience diagram” เฉพาะตอนที่มีเวลา</p>
   </div>
   <div data-for="openbot-demo">
-    <p class="say"><strong>พูด</strong> “ลองกับ OpenBot ดู OpenBot เป็นแอปที่ AI agent ทำงานเป็นเพื่อนร่วมทีม นี่คือการจำลองด้วยข้อมูลตัวอย่าง chat แรกใน OpenBot เขียน release note จากข้อมูล 3 ชิ้น: policy, test log และแผน rollout ส่วน chat ที่สองตรวจทีละข้อความที่ note กล่าวอ้าง”</p>
-    <p class="do"><strong>ทำ</strong> ให้ทุกคนอ่าน 20 วินาที: “อ่านคอลัมน์ ‘Draft says’ แล้วคุณจะ approve note นี้ไหม?”</p>
-    <p class="do"><strong>ทำ</strong> กด “Run check” ถ้าอยู่ใน Presenter view ให้ใช้ปุ่มใต้ภาพตัวอย่างของสไลด์ปัจจุบัน</p>
-    <p class="say"><strong>พูด</strong> “Policy: ผ่าน Test log: ผ่าน Rollout: ไม่ผ่าน draft เขียนว่า ‘everyone’ หรือทุกคน แต่แผนจริงคือ pilot แค่ 10% ต่างกันแค่คำเดียว แต่ลูกค้าส่วนใหญ่จะได้อ่านเรื่องการเปลี่ยนแปลงที่ตัวเองยังใช้ไม่ได้”</p>
+    <p class="say"><strong>พูด</strong> “ลองกับ OpenBot ดู OpenBot เป็น app ที่ AI agent ทำงานเป็น teammate นี่เป็น simulation ด้วย sample data โดย chat แรกใน OpenBot เขียน release note จาก 3 record: policy, test log และ rollout plan ส่วน chat ที่สอง check ทีละ claim”</p>
+    <p class="do"><strong>ทำ</strong> ให้ทุกคนอ่าน 20 วินาที: “อ่าน column ‘Draft says’ แล้วคุณจะ approve note นี้ไหม?”</p>
+    <p class="do"><strong>ทำ</strong> กด “Run check” ถ้าอยู่ใน Presenter view ให้ใช้ปุ่มใต้ preview ของ Current slide</p>
+    <p class="say"><strong>พูด</strong> “Policy: pass Test log: pass ส่วน Rollout: fail เพราะ draft เขียนว่า ‘Everyone’ ทั้งที่ plan จริงคือ 10% pilot ต่างกันแค่คำเดียว แต่ customer ส่วนใหญ่จะได้อ่านเรื่อง change ที่ตัวเองยังใช้ไม่ได้”</p>
     <p class="do"><strong>ทำ</strong> กด “Use corrected draft” แล้วกด “Rerun check”</p>
-    <p class="say"><strong>พูด</strong> “ตอนนี้ผ่านครบทั้ง 3 ข้อ แต่ checker ไม่ได้เป็นคน publish product owner เป็นคนอ่านผลและตัดสินใจขั้นสุดท้าย”</p>
+    <p class="say"><strong>พูด</strong> “ตอนนี้ pass ครบทั้ง 3 ข้อ แต่ checker ไม่ได้ publish เอง คนที่อ่าน result และตัดสินใจสุดท้ายคือ product owner”</p>
   </div>
   <div data-for="openbot-prompts">
     <p class="say"><strong>พูด</strong> “หลัง session นี้ลองทำเองได้เลย ใช้แค่ 2 chat ใน OpenBot”</p>
-    <p class="say"><strong>พูด</strong> “Chat 1 คือ writer วาง writer prompt ลงไป มันจะร่าง note จากข้อมูลตัวอย่าง”</p>
-    <p class="say"><strong>พูด</strong> “Chat 2 คือ checker ให้เริ่ม thread ใหม่ด้วยปุ่ม New thread เพื่อให้มันเริ่มจากศูนย์และไม่ติดสมมติฐานเดียวกับ writer แล้ววาง checker prompt ลงไป ทุกข้อความที่ draft อ้าง มันจะตอบว่า PASS, FAIL หรือ UNKNOWN พร้อมแหล่งที่มา”</p>
-    <p class="say"><strong>พูด</strong> “กับข้อมูลตัวอย่างนี้ checker ควรตอบว่า HOLD เพราะ ‘Everyone’ ไม่ตรงกับ pilot 10% สังเกตด้วยว่า prompt บอกไว้ว่า checker ห้ามทำอะไร คือห้ามแก้และห้าม publish”</p>
-    <p class="do"><strong>ทำ</strong> ในมุมมองสไลด์ปกติ ใช้ปุ่ม “Copy writer prompt” และ “Copy checker prompt” เปิด “Read … prompt” เพื่อแสดงข้อความเต็ม</p>
+    <p class="say"><strong>พูด</strong> “Chat 1 คือ writer ให้ paste writer prompt ลงไป แล้วมันจะ draft note จาก sample records”</p>
+    <p class="say"><strong>พูด</strong> “Chat 2 คือ checker ให้เริ่ม thread ใหม่ด้วยปุ่ม New thread เพื่อให้มันเริ่มจากศูนย์และไม่ติด assumption เดียวกับ writer แล้ว paste checker prompt ลงไป ทุก claim มันจะตอบว่า PASS, FAIL หรือ UNKNOWN พร้อม source”</p>
+    <p class="say"><strong>พูด</strong> “กับ sample นี้ checker ควรตอบว่า HOLD เพราะ ‘Everyone’ ไม่ตรงกับ 10% pilot สังเกตด้วยว่า prompt บอกไว้ว่า checker ห้ามทำอะไร คือห้าม edit และห้าม publish”</p>
+    <p class="do"><strong>ทำ</strong> ใน slide view ปกติ ใช้ปุ่ม “Copy writer prompt” และ “Copy checker prompt” เปิด “Read … prompt” เพื่อโชว์ prompt เต็ม ๆ</p>
   </div>
   <div data-for="s8">
-    <p class="say"><strong>พูด</strong> “ปิดท้ายด้วยก้าวเล็ก ๆ หนึ่งก้าว ไม่ต้องเปลี่ยนทุกอย่าง เลือกมาหนึ่งฟีเจอร์ใน sprint ถัดไป แล้วกรอก checklist นี้”</p>
-    <p class="say"><strong>พูด</strong> “อะไรที่ต้องใช้งานได้สำหรับลูกค้า? ตัวอย่างปกติ 1 ข้อพร้อมผลลัพธ์ที่คาดไว้ ตัวอย่าง edge case 1 ข้อ เหมือนเคส 24 ชั่วโมงพอดีของเรา ใครเป็นผู้ตรวจ: script, AI checker หรือคน checker ต้องเก็บหลักฐานอะไร และใครเป็นผู้ตัดสินใจ release เก็บทั้งหมดไว้ใน ticket หรือใน repository”</p>
-    <p class="do"><strong>ทำ</strong> ประมาณ 1 นาที ถาม 2–3 คน: “จะลองใช้กับฟีเจอร์ไหน? ใครจะเป็นคนรันการตรวจ?”</p>
-    <p class="do"><strong>ทำ</strong> ถ้าทุกคนอยากได้ไอเดีย ให้กด “Enlarge audience diagram” ภาพนี้จับคู่ปัญหาที่เจอบ่อยตอน review 6 แบบ กับวิธีตรวจของแต่ละแบบ เช่น คำนวณตัวเลขใหม่ หรือลองใช้ผลิตภัณฑ์ที่รันอยู่จริง</p>
-    <p class="do"><strong>ทำ</strong> ประมาณ 2 นาที เปิดให้ถามคำถาม</p>
-    <p class="ask"><strong>ถ้ามีคนถาม</strong> “ต้องใช้ AI ไหม?” ตอบ: “ไม่จำเป็น checker เป็น script หรือคนก็ได้ แค่ว่า agent ทำให้เรื่องนี้สำคัญขึ้น เพราะ agent สร้างการเปลี่ยนแปลงได้มากขึ้นและเร็วขึ้น”</p>
-    <p class="ask"><strong>ถ้ามีคนถาม</strong> “แบบนี้จะทำให้ทีมช้าลงไหม?” ตอบ: “เพิ่มเวลาแค่ไม่กี่นาทีตอนวางแผน การแก้ bug หลัง release มักใช้แรงมากกว่าการจับได้ก่อน release”</p>
-    <p class="say"><strong>พูด</strong> (ปิดท้าย) “ขอบคุณทุกคน จำไว้ว่า ‘done’ ของ agent เป็นแค่คำกล่าวอ้าง หน้าที่ของเราคือวางแผนว่าจะพิสูจน์ยังไง”</p>
+    <p class="say"><strong>พูด</strong> “ปิดท้ายด้วยก้าวเล็ก ๆ หนึ่งก้าว ไม่ต้องเปลี่ยนทุกอย่าง เลือกมาหนึ่ง feature ใน sprint ถัดไป แล้วกรอก checklist นี้”</p>
+    <p class="say"><strong>พูด</strong> “อะไรที่ต้องใช้งานได้สำหรับ customer? normal example 1 ข้อพร้อม expected result, edge example 1 ข้อ เหมือน case 24 ชั่วโมงพอดีของเรา ใครเป็นคน check: script, AI checker หรือคน แล้ว checker ต้องเก็บ proof อะไร และใครเป็นคนตัดสินใจ release เก็บทั้งหมดไว้ใน ticket หรือใน repository”</p>
+    <p class="do"><strong>ทำ</strong> ประมาณ 1 นาที ถาม 2–3 คน: “จะลองใช้กับ feature ไหน? ใครจะเป็นคน run check?”</p>
+    <p class="do"><strong>ทำ</strong> ถ้ามีคนอยากได้ idea ให้กด “Enlarge audience diagram” รูปนี้จับคู่ review problem ที่เจอบ่อย 6 แบบ กับ check ของแต่ละแบบ เช่น คำนวณตัวเลขใหม่ หรือลองใช้ product ที่ run อยู่จริง</p>
+    <p class="do"><strong>ทำ</strong> ประมาณ 2 นาที เปิด Q&amp;A</p>
+    <p class="ask"><strong>ถ้ามีคนถาม</strong> “ต้องใช้ AI ไหม?” ตอบ: “ไม่จำเป็น checker เป็น script หรือคนก็ได้ แค่ agent ทำให้เรื่องนี้สำคัญขึ้น เพราะ agent สร้าง change ได้มากขึ้นและเร็วขึ้น”</p>
+    <p class="ask"><strong>ถ้ามีคนถาม</strong> “แบบนี้จะทำให้ทีมช้าลงไหม?” ตอบ: “เพิ่มเวลาแค่ไม่กี่นาทีตอน planning การแก้ bug หลัง release มักใช้แรงมากกว่าการจับได้ก่อน release”</p>
+    <p class="say"><strong>พูด</strong> (ปิดท้าย) “ขอบคุณทุกคน จำไว้ว่า ‘done’ ของ agent เป็นแค่ claim หน้าที่ของเราคือ plan ไว้ก่อนว่าจะหา proof ยังไง”</p>
   </div>
 </template>
 <script>
@@ -1889,7 +1890,7 @@ The update is available to everyone.</pre>
       const planned = minutesAndSeconds(start) + "–" + minutesAndSeconds(start + duration);
       pace.lang = notesLanguage;
       pace.textContent = notesLanguage === "th"
-        ? "สไลด์นี้ " + minutesAndSeconds(duration) + " · ตามแผน " + planned + " จาก " + minutesAndSeconds(totalSeconds)
+        ? "Slide นี้ " + minutesAndSeconds(duration) + " · ตามแผน " + planned + " จาก " + minutesAndSeconds(totalSeconds)
         : minutesAndSeconds(duration) + " on this slide · planned " + planned + " of " + minutesAndSeconds(totalSeconds);
     }
     notesLanguageButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.notesLang === notesLanguage)));
