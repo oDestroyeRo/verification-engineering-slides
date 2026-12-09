@@ -1184,7 +1184,7 @@ Source records (workshop sample)
           </article>
           <article class="template">
             <h3>Chat 2 · The checker</h3>
-            <p class="body">Start a <strong>New thread</strong>, then paste this.</p>
+            <p class="body">Open <strong>Release Note Checker</strong> or a <strong>New thread</strong>, then paste this.</p>
             <div class="prompt-details prompt-box">
               <div class="prompt-bar"><span>Checker prompt</span><button type="button" class="copy only-js" data-copy-prompt="checker-prompt">Copy checker prompt</button></div>
               <pre id="checker-prompt" tabindex="0" aria-label="Checker prompt">Check the draft against the three source records below. For each claim, report PASS, FAIL, or UNKNOWN and show the draft wording, expected value, and source record. Use HOLD if any claim fails or lacks evidence. Use READY FOR REVIEW if all three claims pass. Return findings in this thread. Do not edit or publish. The writer makes the edits, and a person decides whether to publish.
@@ -1415,10 +1415,10 @@ The update is available to everyone.</pre>
   <div data-for="openbot-prompts" data-seconds="90">
     <p class="say"><strong>Say</strong> “You can try this after the session. You need two chats in OpenBot.”</p>
     <p class="say"><strong>Say</strong> “Chat 1 is the writer. Paste the writer prompt. It drafts the note from the sample records.”</p>
-    <p class="say"><strong>Say</strong> “Chat 2 is the checker. Start a new thread, so it starts fresh and doesn’t share the writer’s assumptions. Paste the checker prompt. For each claim it answers PASS, FAIL or UNKNOWN, with the source.”</p>
+    <p class="say"><strong>Say</strong> “Chat 2 is the checker. Today I’m using a separate OpenBot agent called Release Note Checker. Its only job is checking. On your own, a new thread works too. Either way it starts fresh and doesn’t share the writer’s assumptions. Paste the checker prompt. For each claim it answers PASS, FAIL or UNKNOWN, with the source.”</p>
     <p class="say"><strong>Say</strong> “For the sample, the checker should answer HOLD. ‘Everyone’ doesn’t match the 10% pilot. Notice the prompt also says what the checker must not do. It doesn’t edit or publish.”</p>
-    <p class="do"><strong>Do</strong> In the normal slide view, use “Copy writer prompt” and “Copy checker prompt”. Both prompts are on the slide in full. Scroll inside a box to see the rest.</p>
-    <p class="ask"><strong>If asked</strong> “What if the checker says UNKNOWN for claim 2?” Answer: “That’s fine. ‘Reopened’ and ‘saved’ are different words, so a strict checker can’t confirm it. The verdict is still HOLD.”</p>
+    <p class="do"><strong>Do</strong> Live demo: in the normal slide view, select “Copy checker prompt”, open Release Note Checker in OpenBot, then paste and send. “Copy writer prompt” works the same way for Chat 1. Scroll inside a box to see the rest of a prompt.</p>
+    <p class="do"><strong>Do</strong> If claim 2 comes back UNKNOWN, as it did in our test run, say: “The log says the booking reopened at 15:00. It doesn’t say the new time was saved. A strict checker only passes what the records confirm. So it’s still HOLD.”</p>
   </div>
   <div data-for="s8" data-seconds="270">
     <p class="say"><strong>Say</strong> “Let’s finish with one small step. Don’t change everything. Pick one feature in your next sprint and fill in this checklist.”</p>
@@ -1548,10 +1548,10 @@ The update is available to everyone.</pre>
   <div data-for="openbot-prompts">
     <p class="say"><strong>พูด</strong> “หลัง session นี้ลองทำเองได้เลย ใช้แค่ 2 chat ใน OpenBot”</p>
     <p class="say"><strong>พูด</strong> “Chat 1 คือ writer ให้ paste writer prompt ลงไป แล้วมันจะ draft note จาก sample records”</p>
-    <p class="say"><strong>พูด</strong> “Chat 2 คือ checker ให้เริ่ม thread ใหม่ด้วยปุ่ม New thread เพื่อให้มันเริ่มจากศูนย์และไม่ติด assumption เดียวกับ writer แล้ว paste checker prompt ลงไป ทุก claim มันจะตอบว่า PASS, FAIL หรือ UNKNOWN พร้อม source”</p>
+    <p class="say"><strong>พูด</strong> “Chat 2 คือ checker วันนี้จะใช้ agent แยกอีกตัวใน OpenBot ชื่อ Release Note Checker ซึ่งมีหน้าที่ check อย่างเดียว ถ้าลองเองก็เริ่ม thread ใหม่ด้วยปุ่ม New thread ได้เหมือนกัน ทั้งสองแบบจะเริ่มจากศูนย์และไม่ติด assumption เดียวกับ writer แล้ว paste checker prompt ลงไป ทุก claim มันจะตอบว่า PASS, FAIL หรือ UNKNOWN พร้อม source”</p>
     <p class="say"><strong>พูด</strong> “กับ sample นี้ checker ควรตอบว่า HOLD เพราะ ‘Everyone’ ไม่ตรงกับ 10% pilot สังเกตด้วยว่า prompt บอกไว้ว่า checker ห้ามทำอะไร คือห้าม edit และห้าม publish”</p>
-    <p class="do"><strong>ทำ</strong> ใน slide view ปกติ ใช้ปุ่ม “Copy writer prompt” และ “Copy checker prompt” ส่วน prompt เต็ม ๆ อยู่บน slide แล้ว ถ้ายาวเกินกล่องก็ scroll ดูได้</p>
-    <p class="ask"><strong>ถ้ามีคนถาม</strong> “ถ้า checker ตอบ UNKNOWN ที่ claim 2 ล่ะ?” ตอบ: “ไม่เป็นไร เพราะ ‘reopened’ กับ ‘saved’ เป็นคนละคำกัน checker ที่เข้มงวดเลยยืนยันไม่ได้ แต่ verdict ก็ยังเป็น HOLD อยู่ดี”</p>
+    <p class="do"><strong>ทำ</strong> Live demo: ใน slide view ปกติ กดปุ่ม “Copy checker prompt” แล้วเปิด Release Note Checker ใน OpenBot จากนั้น paste แล้วส่ง ส่วนปุ่ม “Copy writer prompt” ก็ใช้แบบเดียวกันกับ Chat 1 ถ้า prompt ยาวเกินกล่องก็ scroll ดูได้</p>
+    <p class="do"><strong>ทำ</strong> ถ้า claim 2 ได้ UNKNOWN เหมือนตอน test run ของเรา ให้พูดว่า: “log บอกแค่ว่า booking reopened ตอน 15:00 แต่ไม่ได้บอกว่าเวลาใหม่ถูก save แล้ว checker ที่เข้มงวดจะให้ pass เฉพาะสิ่งที่ record ยืนยันได้ verdict ก็เลยยังเป็น HOLD”</p>
   </div>
   <div data-for="s8">
     <p class="say"><strong>พูด</strong> “ปิดท้ายด้วยก้าวเล็ก ๆ หนึ่งก้าว ไม่ต้องเปลี่ยนทุกอย่าง เลือกมาหนึ่ง feature ใน sprint ถัดไป แล้วกรอก checklist นี้”</p>
