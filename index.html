@@ -436,12 +436,27 @@
     .prompt-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(14px,2vw,30px); align-items:start; margin-top:clamp(15px,2vw,32px); }
     .prompt-pair .template { padding:clamp(15px,1.8vw,27px); }
     .prompt-pair .body { margin-top:7px; }
-    .prompt-pair .copy,.prompt-details { margin-top:12px; }
-    .prompt-details summary { cursor:pointer; color:var(--muted); font-size:14px; }
-    .prompt-details summary:focus-visible { outline:3px solid #086934; outline-offset:3px; }
-    .prompt-details pre { margin:9px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; font:14px/1.45 var(--mono); }
+    .prompt-box { position:relative; margin-top:12px; border:1px solid #b7c6c0; border-radius:8px; background:#f6f8f7; }
+    .prompt-box[data-more]::after { content:"↓ more"; position:absolute; right:10px; bottom:8px; padding:2px 9px; border-radius:999px; background:#2f4f47; color:#fff; font:600 12px/1.4 var(--mono); pointer-events:none; }
+    .prompt-bar { display:flex; flex:none; align-items:center; justify-content:space-between; gap:10px; min-height:36px; padding:5px 6px 5px 12px; background:#e7eeea; border-bottom:1px solid #b7c6c0; border-radius:7px 7px 0 0; color:#2f4f47; font:600 13px/1.2 var(--mono); letter-spacing:.02em; }
+    .prompt-pair .prompt-bar .copy { flex:none; margin:0; min-height:36px; padding:6px 12px; font-size:14px; white-space:nowrap; }
+    .prompt-box pre { margin:0; padding:10px 12px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; color:var(--ink); font:clamp(13px,.92vw,15px)/1.45 var(--mono); border-radius:0 0 7px 7px;
+      background:linear-gradient(#f6f8f7 30%,rgba(246,248,247,0)) top/100% 22px no-repeat local,linear-gradient(rgba(246,248,247,0),#f6f8f7 70%) bottom/100% 22px no-repeat local,radial-gradient(farthest-side at 50% 0,rgba(23,43,38,.22),transparent) top/100% 9px no-repeat scroll,radial-gradient(farthest-side at 50% 100%,rgba(23,43,38,.22),transparent) bottom/100% 9px no-repeat scroll,#f6f8f7; }
+    .prompt-box pre:focus-visible { outline:3px solid #086934; outline-offset:-3px; }
     .prompt-section .takeaway { margin-top:clamp(13px,1.7vw,24px); }
-    .audience-view .prompt-details,.thumbnail .prompt-details { display:none; }
+    @media (min-width:731px) and (min-height:620px) {
+      .enhanced .page.prompt-section { padding-block:clamp(18px,2.6vw,44px); }
+      .enhanced .prompt-section .content { display:flex; flex-direction:column; min-height:0; }
+      .enhanced .prompt-section .prompt-pair { display:flex; align-items:stretch; min-height:0; margin-top:clamp(12px,1.4vw,22px); }
+      .enhanced .prompt-section .prompt-pair .template { flex:1 1 0; min-width:0; min-height:0; display:flex; flex-direction:column; padding:clamp(14px,1.4vw,22px); }
+      .enhanced .prompt-section .prompt-pair .template + .template { flex-grow:1.3; }
+      .enhanced .prompt-section .prompt-box { display:flex; flex-direction:column; flex:0 1 auto; min-height:150px; }
+      .enhanced .prompt-section .prompt-box pre { flex:0 1 auto; min-height:0; }
+      .enhanced .prompt-section .takeaway { margin-top:clamp(10px,1.1vw,18px); }
+    }
+    @media (max-width:730px), (max-height:619px) {
+      .prompt-box pre { max-height:7.3em; }
+    }
     @media (max-width:730px) {
       .prompt-pair { grid-template-columns:1fr; gap:10px; margin-top:12px; }
       .prompt-pair .template { padding:11px 13px; }
@@ -604,6 +619,8 @@
       .presenting #deck { display:block; }
       .page,.enhanced .page,.enhanced .page[hidden] { display:flex; flex-direction:column; min-height:173mm; height:auto; overflow:visible; break-inside:avoid; break-after:page; margin:0; padding:10mm; }
       .page:last-of-type { break-after:auto; }
+      .prompt-box pre { max-height:none; overflow:visible; }
+      .prompt-box[data-more]::after { display:none; }
     }
 
     /* Beginner basics: agenda, chatbot vs agent, agent loop, glossary and the three verification steps. */
@@ -764,9 +781,6 @@
       .policy { padding:13px; }
       .policy blockquote { font-size:21px; }
       .policy .examples th,.policy .examples td { padding:4px 3px; }
-      .prompt-pair .copy { vertical-align:middle; }
-      .prompt-pair .prompt-details { display:inline-block; vertical-align:middle; margin:0 0 0 10px; }
-      .prompt-pair .prompt-details[open] { display:block; margin:8px 0 0; }
     }
   </style>
 </head>
@@ -1156,26 +1170,24 @@
         <div class="prompt-pair">
           <article class="template">
             <h3>Chat 1 · The writer</h3>
-            <p class="body">Paste the writer prompt. It drafts the note from the sample records.</p>
-            <button type="button" class="copy only-js" data-copy-prompt="writer-prompt">Copy writer prompt</button>
-            <details class="prompt-details">
-              <summary>Read writer prompt</summary>
-              <pre id="writer-prompt">Draft a three-line booking update for a teammate to review. State the rescheduling cutoff, the saved time in the cutoff test, and who can use the change. Use only the source records below. Return the draft in this thread for review.
+            <p class="body">Paste this into an OpenBot chat.</p>
+            <div class="prompt-details prompt-box">
+              <div class="prompt-bar"><span>Writer prompt</span><button type="button" class="copy only-js" data-copy-prompt="writer-prompt">Copy writer prompt</button></div>
+              <pre id="writer-prompt" tabindex="0" aria-label="Writer prompt">Draft a three-line booking update for a teammate to review. State the rescheduling cutoff, the saved time in the cutoff test, and who can use the change. Use only the source records below. Return the draft in this thread for review.
 
 Source records (workshop sample)
 - Policy. Customers can reschedule with 24 hours’ notice or more.
 - Test log. At exactly 24 hours, the booking reopened at 15:00.
 - Rollout decision. A pilot for 10% of accounts.</pre>
-            </details>
+            </div>
             <p class="copy-hint" hidden></p>
           </article>
           <article class="template">
             <h3>Chat 2 · The checker</h3>
-            <p class="body">Select <strong>New thread</strong> in the chat header. Paste the checker prompt.</p>
-            <button type="button" class="copy only-js" data-copy-prompt="checker-prompt">Copy checker prompt</button>
-            <details class="prompt-details">
-              <summary>Read checker prompt</summary>
-              <pre id="checker-prompt">Check the draft against the three source records below. For each claim, report PASS, FAIL, or UNKNOWN and show the draft wording, expected value, and source record. Use HOLD if any claim fails or lacks evidence. Use READY FOR REVIEW if all three claims pass. Return findings in this thread. Do not edit or publish. The writer makes the edits, and a person decides whether to publish.
+            <p class="body">Start a <strong>New thread</strong>, then paste this.</p>
+            <div class="prompt-details prompt-box">
+              <div class="prompt-bar"><span>Checker prompt</span><button type="button" class="copy only-js" data-copy-prompt="checker-prompt">Copy checker prompt</button></div>
+              <pre id="checker-prompt" tabindex="0" aria-label="Checker prompt">Check the draft against the three source records below. For each claim, report PASS, FAIL, or UNKNOWN and show the draft wording, expected value, and source record. Use HOLD if any claim fails or lacks evidence. Use READY FOR REVIEW if all three claims pass. Return findings in this thread. Do not edit or publish. The writer makes the edits, and a person decides whether to publish.
 
 Source records (workshop sample)
 - Policy. Customers can reschedule with 24 hours’ notice or more.
@@ -1186,7 +1198,7 @@ Draft to check (swap in your writer’s draft for a second run)
 Customers can reschedule with 24 hours’ notice or more.
 At exactly 24 hours, the new time of 15:00 was saved.
 The update is available to everyone.</pre>
-            </details>
+            </div>
             <p class="copy-hint" hidden></p>
           </article>
         </div>
@@ -1405,7 +1417,8 @@ The update is available to everyone.</pre>
     <p class="say"><strong>Say</strong> “Chat 1 is the writer. Paste the writer prompt. It drafts the note from the sample records.”</p>
     <p class="say"><strong>Say</strong> “Chat 2 is the checker. Start a new thread, so it starts fresh and doesn’t share the writer’s assumptions. Paste the checker prompt. For each claim it answers PASS, FAIL or UNKNOWN, with the source.”</p>
     <p class="say"><strong>Say</strong> “For the sample, the checker should answer HOLD. ‘Everyone’ doesn’t match the 10% pilot. Notice the prompt also says what the checker must not do. It doesn’t edit or publish.”</p>
-    <p class="do"><strong>Do</strong> In the normal slide view, use “Copy writer prompt” and “Copy checker prompt”. Open “Read … prompt” to show the full text.</p>
+    <p class="do"><strong>Do</strong> In the normal slide view, use “Copy writer prompt” and “Copy checker prompt”. Both prompts are on the slide in full. Scroll inside a box to see the rest.</p>
+    <p class="ask"><strong>If asked</strong> “What if the checker says UNKNOWN for claim 2?” Answer: “That’s fine. ‘Reopened’ and ‘saved’ are different words, so a strict checker can’t confirm it. The verdict is still HOLD.”</p>
   </div>
   <div data-for="s8" data-seconds="270">
     <p class="say"><strong>Say</strong> “Let’s finish with one small step. Don’t change everything. Pick one feature in your next sprint and fill in this checklist.”</p>
@@ -1537,7 +1550,8 @@ The update is available to everyone.</pre>
     <p class="say"><strong>พูด</strong> “Chat 1 คือ writer ให้ paste writer prompt ลงไป แล้วมันจะ draft note จาก sample records”</p>
     <p class="say"><strong>พูด</strong> “Chat 2 คือ checker ให้เริ่ม thread ใหม่ด้วยปุ่ม New thread เพื่อให้มันเริ่มจากศูนย์และไม่ติด assumption เดียวกับ writer แล้ว paste checker prompt ลงไป ทุก claim มันจะตอบว่า PASS, FAIL หรือ UNKNOWN พร้อม source”</p>
     <p class="say"><strong>พูด</strong> “กับ sample นี้ checker ควรตอบว่า HOLD เพราะ ‘Everyone’ ไม่ตรงกับ 10% pilot สังเกตด้วยว่า prompt บอกไว้ว่า checker ห้ามทำอะไร คือห้าม edit และห้าม publish”</p>
-    <p class="do"><strong>ทำ</strong> ใน slide view ปกติ ใช้ปุ่ม “Copy writer prompt” และ “Copy checker prompt” เปิด “Read … prompt” เพื่อโชว์ prompt เต็ม ๆ</p>
+    <p class="do"><strong>ทำ</strong> ใน slide view ปกติ ใช้ปุ่ม “Copy writer prompt” และ “Copy checker prompt” ส่วน prompt เต็ม ๆ อยู่บน slide แล้ว ถ้ายาวเกินกล่องก็ scroll ดูได้</p>
+    <p class="ask"><strong>ถ้ามีคนถาม</strong> “ถ้า checker ตอบ UNKNOWN ที่ claim 2 ล่ะ?” ตอบ: “ไม่เป็นไร เพราะ ‘reopened’ กับ ‘saved’ เป็นคนละคำกัน checker ที่เข้มงวดเลยยืนยันไม่ได้ แต่ verdict ก็ยังเป็น HOLD อยู่ดี”</p>
   </div>
   <div data-for="s8">
     <p class="say"><strong>พูด</strong> “ปิดท้ายด้วยก้าวเล็ก ๆ หนึ่งก้าว ไม่ต้องเปลี่ยนทุกอย่าง เลือกมาหนึ่ง feature ใน sprint ถัดไป แล้วกรอก checklist นี้”</p>
@@ -2130,18 +2144,23 @@ The update is available to everyone.</pre>
   for (const button of document.querySelectorAll("[data-copy-prompt]")) {
     button.addEventListener("click", async () => {
       const prompt = document.getElementById(button.dataset.copyPrompt);
-      const details = prompt.closest("details");
-      const hint = details.nextElementSibling;
+      const hint = button.closest(".template").querySelector(".copy-hint");
       if (await copyText(prompt.textContent.trim(), button)) {
         hint.textContent = "Prompt copied.";
       } else {
-        details.open = true;
         selectContents(prompt);
         hint.textContent = "Prompt selected. Use your device’s Copy command.";
       }
       hint.hidden = false;
       announce.textContent = hint.textContent;
     });
+  }
+  for (const pre of document.querySelectorAll(".prompt-box pre")) {
+    const box = pre.closest(".prompt-box");
+    const update = () => box.toggleAttribute("data-more", pre.scrollHeight - pre.scrollTop - pre.clientHeight > 4);
+    pre.addEventListener("scroll", update, {passive:true});
+    if ("ResizeObserver" in window) new ResizeObserver(update).observe(pre);
+    addEventListener("resize", update);
   }
   if (audienceOnly) {
     document.documentElement.classList.add("audience-view");
